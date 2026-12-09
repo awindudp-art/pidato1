@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pidato Perpisahan Kelas 6 - SDIT Fajar Ilahi 3</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f0fdf4;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        header { background: linear-gradient(135deg, #115e59, #0d9488); color: white; padding: 2rem 1rem; text-align: center; }
+        header h1 { margin: 0; font-size: 1.8rem; }
+        header p { margin: 0.4rem 0 0; opacity: 0.95; }
+        .badge-sekolah { display: inline-block; background: rgba(255,255,255,0.18); padding: 0.35rem 1rem; border-radius: 99px; font-size: 0.9rem; margin-top: 0.6rem; font-weight: 600; }
+        
+        /* Navigasi Tab */
+        nav { display: flex; justify-content: center; gap: 0.5rem; background: white; padding: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }
+        .tab-btn { padding: 0.6rem 1.1rem; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 99px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 0.95rem; }
+        .tab-btn.active, .tab-btn:hover { background: var(--primary); color: white; }
+
+        /* Kontainer Utama */
+        main { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+        .section { display: none; background: var(--card); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .section.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-top: 0; }
+        .card-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        
+        /* Form & Tombol */
+        .form-group { margin-bottom: 1rem; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.3rem; }
+        input, select { width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+        input[readonly] { background-color: #f1f5f9; color: #475569; font-weight: 600; }
+        .btn { background: var(--primary); color: white; border: none; padding: 0.75rem 1.3rem; border-radius: 8px; font-size: 0.95rem; font-weight: bold; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .btn:hover { opacity: 0.9; }
+        .btn-green { background: var(--secondary); }
+        .btn-orange { background: var(--accent); color: #1e293b; }
+        .btn-red { background: var(--danger); }
+
+        #area-latihan { display: none; margin-top: 1.5rem; }
+        .naskah-box { background: #fffbeb; border: 2px dashed var(--accent); padding: 1.5rem; border-radius: 12px; white-space: pre-line; font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+        /* Panel Kontrol Audio & Timer */
+        .control-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; background: #f0fdfa; padding: 1.2rem; border-radius: 12px; border: 1px solid #99f6e4; }
+        .panel-card { background: white; padding: 1rem; border-radius: 10px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+        .timer-display { font-size: 2.2rem; font-weight: bold; font-family: monospace; color: var(--primary); margin: 0.5rem 0; }
+        .btn-group { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+
+        /* Gim Tebak Struktur */
+        .game-card { background: #f0fdfa; padding: 1.5rem; border-radius: 12px; text-align: center; margin: 1rem 0; border: 2px solid #99f6e4; }
+        .game-quote { font-size: 1.15rem; font-style: italic; font-weight: 500; margin-bottom: 1.5rem; color: var(--primary-dark); }
+        .game-options { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+        .game-btn { background: var(--primary); color: white; border: none; padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .game-btn:hover { background: var(--primary-dark); }
+
+        /* Kuis, Pembahasan & Rekap Cetak */
+        .identitas-box { background: #f0fdfa; padding: 1.2rem; border-radius: 12px; border: 1px solid #99f6e4; margin-bottom: 1.5rem; }
+        .quiz-item { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+        .quiz-option { display: block; margin: 0.4rem 0; cursor: pointer; padding: 0.5rem; border-radius: 6px; background: #f8fafc; }
+        .quiz-option:hover { background: #e2e8f0; }
+        .feedback { font-weight: bold; margin-top: 0.5rem; }
+
+        /* Kotak Kunci & Pembahasan */
+        .pembahasan-box { display: none; margin-top: 0.8rem; padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.92rem; }
+        .pembahasan-benar { background: #dcfce7; border-left: 4px solid #16a34a; color: #14532d; }
+        .pembahasan-salah { background: #fee2e2; border-left: 4px solid #dc2626; color: #7f1d1d; }
+
+        #kartu-rekap { display: none; margin-top: 2rem; border: 2px solid var(--primary); border-radius: 12px; padding: 1.5rem; background: #ffffff; }
+        .rekap-header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.8rem; margin-bottom: 1rem; }
+        .rekap-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .rekap-table td, .rekap-table th { border: 1px solid #cbd5e1; padding: 0.6rem 0.8rem; text-align: left; }
+        .rekap-table th { background: #f1f5f9; width: 38%; }
+        .skor-besar { font-size: 2rem; font-weight: bold; color: var(--primary); text-align: center; margin: 1rem 0; }
+        .ttd-area { display: flex; justify-content: flex-end; margin-top: 1.5rem; text-align: center; }
+        .ttd-box { width: 220px; font-size: 0.9rem; }
+
+        footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: #64748b; }
+
+        /* Aturan Khusus Saat Dicetak (Print) */
+        @media print {
+            body { background: white; }
+            header, nav, .identitas-box, #wadah-kuis, #btn-cek-nilai, .no-print, footer { display: none !important; }
+            main { margin: 0; padding: 0; max-width: 100%; }
+            .section { box-shadow: none; padding: 0; }
+            #kartu-rekap { display: block !important; border: 2px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎓 Pidato Perpisahan Kelas 6</h1>
+    <p>Materi Interaktif Bahasa Indonesia — Bacaan, Simulasi, Audio, Timer & Evaluasi</p>
+    <div class="badge-sekolah">🏫 SDIT Fajar Ilahi 3 • Guru Pengampu: Ustadzah Asti Windu</div>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="bukaTab('modul', this)">📖 Modul Bacaan</button>
+    <button class="tab-btn" onclick="bukaTab('simulasi', this)">🎤 Simulasi & Latihan Pidato</button>
+    <button class="tab-btn" onclick="bukaTab('gim', this)">🎮 Gim Tebak Bagian</button>
+    <button class="tab-btn" onclick="bukaTab('kuis', this)">📝 Kuis & Rekap Nilai</button>
+</nav>
+
+<main>
+    <!-- 1. MODUL BACAAN -->
+    <section id="modul" class="section active">
+        <h2>📖 Mengenal Teks Pidato Perpisahan</h2>
+        <p><strong>Pidato perpisahan kelas 6</strong> adalah pidato yang disampaikan oleh perwakilan siswa pada acara pelepasan/kelulusan di <strong>SDIT Fajar Ilahi 3</strong> untuk mengucapkan terima kasih kepada guru, mengenang masa belajar, serta memohon doa restu melanjutkan pendidikan ke jenjang SMP/MTs.</p>
+        
+        <div class="card-box">
+            <strong>Struktur Naskah Pidato Perpisahan:</strong>
+            <ol>
+                <li><strong>Salam Pembuka:</strong> Ucapan salam islami di awal pidato (Contoh: <em>Assalamu’alaikum warahmatullahi wabarakatuh</em>).</li>
+                <li><strong>Kalimat Sapaan:</strong> Menyapa hadirin secara berurutan dari yang paling dihormati (Contoh: <em>Yang terhormat Kepala SDIT Fajar Ilahi 3, Ustadz dan Ustadzah, Orang Tua, serta teman-teman kelas 6</em>).</li>
+                <li><strong>Pendahuluan:</strong> Ucapan puji syukur kepada Allah Swt. dan shalawat kepada Nabi Muhammad saw.</li>
+                <li><strong>Isi Pidato:</strong> Ungkapan terima kasih atas bimbingan guru selama 6 tahun, permohonan maaf atas kekhilafan siswa, dan pesan semangat untuk teman-teman.</li>
+                <li><strong>Penutup:</strong> Harapan untuk kemajuan sekolah serta permohonan doa restu.</li>
+                <li><strong>Salam Penutup:</strong> Ucapan terima kasih dan salam akhir (Contoh: <em>Wassalamu’alaikum warahmatullahi wabarakatuh</em>).</li>
+            </ol>
+        </div>
+
+        <div class="card-box" style="border-left-color: var(--secondary);">
+            <strong>💡 Tips Membaca Pidato Perpisahan:</strong>
+            <ul>
+                <li><strong>Ekspresi & Penghayatan:</strong> Gunakan nada suara yang tulus, santun, dan penuh rasa hormat.</li>
+                <li><strong>Tempo & Jeda:</strong> Jangan membaca terlalu terburu-buru. Beri jeda di setiap tanda titik dan koma.</li>
+                <li><strong>Durasi Ideal:</strong> Pidato perpisahan perwakilan siswa idealnya berdurasi sekitar <strong>1,5 hingga 3 menit</strong>.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 2. SIMULASI, AUDIO & TIMER LATIHAN -->
+    <section id="simulasi" class="section">
